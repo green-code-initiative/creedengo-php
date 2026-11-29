@@ -8,27 +8,27 @@ class AvoidTryCatchWithFileOpenedCheckEdgeCases
             echo strtoupper('hello');
             echo 42;
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
 
         try {
             $callable = 'fopen';
             echo $callable('myfile.txt', 'r');
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
 
         try {
             fOpen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
 
         try {
             // Function call not in the banned list: should stay compliant.
             parse_url('https://green-code-initiative.org');
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
 
         try {
@@ -36,7 +36,7 @@ class AvoidTryCatchWithFileOpenedCheckEdgeCases
             $result = 1;
             echo $result;
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
 
         try {
@@ -45,7 +45,7 @@ class AvoidTryCatchWithFileOpenedCheckEdgeCases
                 return;
             }
         } catch (\Exception $e) {
-            echo $e->getMessage();
+            $error = $e;
         }
     }
 }
