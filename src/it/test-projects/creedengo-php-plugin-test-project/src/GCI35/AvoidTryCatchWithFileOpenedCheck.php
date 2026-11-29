@@ -10,13 +10,13 @@ try {
         0
     );
 } catch (Exception $e) {
-    echo "Error opening $file : " . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
     try {
-        echo 'Hello';
+        $hello = 'Hello';
     } catch (Exception $e) {
         PDF_open_image_file( // NOK {{Avoid the use of try-catch with a file open in try block}}
             pdf_new(),
@@ -27,14 +27,14 @@ try {
         );
     }
 } catch (Exception $e) {
-    echo "Error opening $file : " . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
     $picture = readfile('toto.gif'); // NOK {{Avoid the use of try-catch with a file open in try block}}
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
@@ -43,29 +43,29 @@ try {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
     if ($file) {
-        echo 'Hello';
+        $hello = 'Hello';
     } else {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
     if ($file) {
-        echo 'Hello';
+        $hello = 'Hello';
     } elseif ($file == 'file2') {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
@@ -75,29 +75,29 @@ try {
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
             break;
         case 'hello2';
-            echo 'Hello BIS';
+            $helloBis = 'Hello BIS';
             break;
         default:
-            echo 'Hello BIS';
+            $helloBis = 'Hello BIS';
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
     switch ($file) {
         case 'hello';
-            echo 'Hello';
+            $hello = 'Hello';
             break;
         case 'hello2';
-            echo 'Hello BIS';
+            $helloBis = 'Hello BIS';
             break;
         default:
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
@@ -112,53 +112,53 @@ try {
             break;
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $file = 'file';
-    for ($i = 0; $i < 10; $i++) {
+    for ($i = 0; $i < 10; ++$i) {
         foreach ($a as $b) {
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
         }
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $i = 0;
     while ($i < 10) {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
-        $i++;
+        ++$i;
     }
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     $i = 0;
     do {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
-        $i++;
+        ++$i;
     }
     while ($i < 10);
 } catch (Exception $e) {
-    echo 'Error opening $file : ' . $e->getMessage();
+    $error = $e;
 }
 
 try {
     throw new SpecificException('Hello');
 } catch (SpecificException $e) {
-    echo $e->getMessage() . ' catch in\n';
+    $error = $e;
 } finally {
-    echo $e->getMessage() . ' finally \n';
+    $error = $e;
 }
 
 try {
     throw new \Exception('Hello');
 } catch (\Exception $e) {
-    echo $e->getMessage() . ' catch in\n';
+    $error = $e;
 }
 
 // COMPLIANT
