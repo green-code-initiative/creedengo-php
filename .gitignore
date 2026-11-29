@@ -5,6 +5,7 @@
 !.gitattributes
 !.github/
 !.default.docker.env
+!.claude/agents/
 
 # Ignore generated files
 target
