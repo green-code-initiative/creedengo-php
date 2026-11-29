@@ -117,7 +117,7 @@ try {
 
 try {
     $file = 'file';
-    for ($i = 0; $i < 10; $i++) {
+    for ($i = 0; $i < 10; ++$i) {
         foreach ($a as $b) {
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
         }
@@ -130,7 +130,7 @@ try {
     $i = 0;
     while ($i < 10) {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
-        $i++;
+        ++$i;
     }
 } catch (Exception $e) {
     echo 'Error opening $file : ' . $e->getMessage();
@@ -140,7 +140,7 @@ try {
     $i = 0;
     do {
         $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
-        $i++;
+        ++$i;
     }
     while ($i < 10);
 } catch (Exception $e) {
