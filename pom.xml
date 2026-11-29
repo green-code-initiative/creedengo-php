@@ -410,7 +410,7 @@
                                 <artifactItem>
                                     <groupId>org.springframework.data</groupId>
                                     <artifactId>spring-data-jpa</artifactId>
-                                    <version>4.0.5</version>
+                                    <version>4.2.0</version>
                                     <type>jar</type>
                                 </artifactItem>
                                 <artifactItem>
