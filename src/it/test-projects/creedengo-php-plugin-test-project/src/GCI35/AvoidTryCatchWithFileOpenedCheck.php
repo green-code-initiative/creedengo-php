@@ -75,10 +75,10 @@ try {
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
             break;
         case 'hello2';
-            $hello = 'Hello';
+            $helloBis = 'Hello BIS';
             break;
         default:
-            $hello = 'Hello';
+            $helloBis = 'Hello BIS';
     }
 } catch (Exception $e) {
     $error = $e;
@@ -91,7 +91,7 @@ try {
             $hello = 'Hello';
             break;
         case 'hello2';
-            $hello = 'Hello';
+            $helloBis = 'Hello BIS';
             break;
         default:
             $picture = fopen('myfile.txt', 'r'); // NOK {{Avoid the use of try-catch with a file open in try block}}
