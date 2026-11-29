@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#126](https://github.com/green-code-initiative/creedengo-php/pull/126) Fix NPE on GCI2 and GCI35 + global NPE robustness for these 2 rules
 - harden GitHub Actions security by sanitizing dispatch input usage, pinning external actions to commit SHAs, and enabling Dependabot updates for pinned action references
 - update sonarqube version to 26.7.0
-- [#6](https://github.com/green-code-initiative/creedengo-php/issues/6) clean test resource files: use pre-increment in GCI35 and GCI72 test files to avoid GCI67 noise
+- [#6](https://github.com/green-code-initiative/creedengo-php/issues/6) clean test resource files: remove issues raised by other rules (GCI67 post-increment, GCI22 on echo/print/var_dump statements) in the GCI3, GCI35, GCI69 and GCI72 test files, without changing asserted lines
 
 ### Deleted
 
