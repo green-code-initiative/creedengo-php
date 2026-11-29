@@ -3,7 +3,7 @@
 /* exemple 1 */
 
 for ($i = 1; $i <= 10; ++$i) {
-    echo $i;
+    $out = $i;
 }
 
 /* exemple 2 */
@@ -12,7 +12,7 @@ for ($i = 1; ; ++$i) {
     if ($i > 10) {
         break;
     }
-    echo $i;
+    $out = $i;
 }
 
 /* exemple 3 */
@@ -22,7 +22,7 @@ while (true) {
     if ($i > 10) {
         break;
     }
-    echo $i;
+    $out = $i;
     ++$i;
 }
 
@@ -30,7 +30,7 @@ while (true) {
 /* exemple 4 */
 
 for ($i = 1, $j = 0; $i <= 10; $j += $i, print $i, ++$i) { // NOK {{Do not call a function in for-type loop declaration}}
-    print $j;
+    $out = $j;
 }
 
 
@@ -41,10 +41,10 @@ function somewhatCalcMax()
 
 
 for ($i = 0; $i <= somewhatCalcMax(); ++$i) { // NOK {{Do not call a function in for-type loop declaration}}
-    var_dump($i);
+    $out = $i;
 }
 
 $maxI = somewhatCalcMax();
 for ($i = 0; $i <= $maxI; ++$i) { // COMPLIANT
-    var_dump($i);
+    $out = $i;
 }

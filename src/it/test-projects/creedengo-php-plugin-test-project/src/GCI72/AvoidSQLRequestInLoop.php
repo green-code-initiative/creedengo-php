@@ -29,7 +29,7 @@ class AvoidFullSQLRequest
     private function noLoop()
     {
         $result = mysql_query($this->query);
-        echo $result;
+        $output = $result;
     }
 
     private function forLoop($expectedNbOfRequest, $someCondition)
@@ -41,7 +41,7 @@ class AvoidFullSQLRequest
                 $result = mysql_query($this->otherQuery); // NOK {{Avoid SQL request in loop}}
             }
 
-            echo $result;
+            $output = $result;
         }
     }
 
@@ -54,7 +54,7 @@ class AvoidFullSQLRequest
                 $result = mysql_query($this->otherQuery); // NOK {{Avoid SQL request in loop}}
             }
 
-            echo $result;
+            $output = $result;
         }
     }
 
@@ -68,7 +68,7 @@ class AvoidFullSQLRequest
                 $result = mysql_query($this->otherQuery); // NOK {{Avoid SQL request in loop}}
             }
 
-            echo $result;
+            $output = $result;
             ++$nbOfRequest;
         } while ($expectedNbOfRequest > $nbOfRequest);
     }
@@ -76,7 +76,7 @@ class AvoidFullSQLRequest
     private function emptyLoop()
     {
         // This loop is intentionally left without SQL requests.
-        for ($i = 0; $i < 10; $i++) {
+        for ($i = 0; $i < 10; ++$i) {
             // no operation
         }
     }
